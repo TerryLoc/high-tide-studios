@@ -13,12 +13,12 @@ export default function Footer() {
 
   const quickLinks = [
     { to: '/', label: 'Home' },
-    { to: '/about', label: 'About' },
-    { to: '/clients', label: 'Clients' },
-    { to: '/voices', label: 'Voices' },
-    { to: '/services', label: 'Services' },
-    { to: '/booking', label: 'Book Now' },
-    { to: '/contact', label: 'Contact' },
+    { to: '/about/', label: 'About' },
+    { to: '/clients/', label: 'Clients' },
+    { to: '/voices/', label: 'Voices' },
+    { to: '/services/', label: 'Services' },
+    { to: '/booking/', label: 'Book Now' },
+    { to: '/contact/', label: 'Contact' },
   ];
 
   const socialLinks = [
@@ -122,7 +122,7 @@ export default function Footer() {
           </div>
           <div className="col-12 col-md-6 text-center text-md-end mt-2 mt-md-0">
             <Link
-              to="/privacy"
+              to="/privacy/"
               className="small text-muted text-decoration-none me-3 footer-link">
               Privacy Policy
             </Link>

@@ -70,35 +70,34 @@ export const siteConfig = {
 // Page-specific SEO metadata
 export const pageSEO = {
   home: {
-    title:
-      'Podcast & Video Production Studio in Greystones, Wicklow | High Tide Studios',
+    title: 'Podcast & Video Production Studio, Greystones',
     description:
-      'High Tide Studios is a podcast and video production studio in Greystones, Wicklow, Ireland. Multi-camera filming, podcast recording, editing and publishing for creators and businesses.',
+      'Podcast and video production studio in Greystones, Wicklow. Multi-camera video, podcast recording, editing and publishing for creators and businesses.',
   },
   about: {
-    title: 'About High Tide Studios',
+    title: 'About High Tide Studios in Greystones',
     description:
-      'Meet Justin Caffrey and Terry Loughran, the team behind High Tide Studios in Greystones, Wicklow.',
+      'Meet the team behind High Tide Studios, a podcast and video production studio in Greystones, County Wicklow.',
   },
   clients: {
-    title: 'Our Clients & Shows',
+    title: 'Podcast & Video Production Work',
     description:
-      'Podcasts and video productions created at High Tide Studios Greystones. See our client work and featured shows.',
+      'Explore podcasts, video projects and client stories produced at High Tide Studios in Greystones, Wicklow.',
   },
   services: {
     title: 'Podcast & Video Production Packages',
     description:
-      'Podcast and video production packages for individuals, creators and businesses. From €230 for on-location audio to full corporate production. Professional studio in Greystones, Wicklow.',
+      'Compare podcast and video production packages for creators and businesses. Studio recording and on-location options in Greystones, Wicklow.',
   },
   contact: {
-    title: 'Book a Session — High Tide Studios',
+    title: 'Contact High Tide Studios',
     description:
-      'Get in touch with High Tide Studios. Book your podcast or video recording session in Greystones, Wicklow.',
+      'Contact High Tide Studios in Greystones, Wicklow about podcast recording, video production or your project.',
   },
   booking: {
-    title: 'Book Your Session — High Tide Studios',
+    title: 'Book a Podcast or Video Session',
     description:
-      'Reserve your podcast or video production session at High Tide Studios Greystones. Secure your slot with a 10% deposit.',
+      'Request a podcast or video recording session at High Tide Studios in Greystones, Wicklow. Choose a package and preferred dates.',
   },
   voices: {
     title: 'Voices of Greystones | Community Stories | High Tide Studios',
@@ -106,9 +105,9 @@ export const pageSEO = {
       'Voices of Greystones is a community storytelling project preserving the voices, memories and conversations of people across Greystones. Produced by High Tide Studios.',
   },
   privacy: {
-    title: 'Privacy & Cookie Policy — High Tide Studios',
+    title: 'Privacy & Cookie Policy',
     description:
-      'Privacy and cookie information for High Tide Studios, including contact forms, booking enquiries, essential storage and optional embedded media.',
+      'Learn how High Tide Studios handles contact and booking details, cookie choices, embedded media and optional marketing technology.',
   },
 };
 
@@ -134,7 +133,7 @@ export const structuredData = {
     alternateName: 'High Tide Studios Greystones',
     description:
       'Broadcast-ready podcast and video studio in Greystones, Wicklow. Professional audio recording, video production and content creation.',
-    url: 'https://hightidestudios.ie',
+    url: 'https://hightidestudios.ie/',
     telephone: '+353871657108',
     email: 'hightidestudios@icloud.com',
     foundingDate: '2025',
@@ -255,7 +254,7 @@ export const structuredData = {
           '@type': 'ListItem',
           position: index + 2,
           name: routeLabels[route] || segment.replace(/-/g, ' '),
-          item: `https://hightidestudios.ie${route}`,
+          item: `https://hightidestudios.ie${route}/`,
         };
       }),
     ];
@@ -275,7 +274,7 @@ export const structuredData = {
         '@type': ['LocalBusiness', 'ProfessionalService'],
         '@id': 'https://hightidestudios.ie/#business',
         name: 'High Tide Studios',
-        url: 'https://hightidestudios.ie',
+        url: 'https://hightidestudios.ie/',
         telephone: '+353871657108',
         address: {
           '@type': 'PostalAddress',

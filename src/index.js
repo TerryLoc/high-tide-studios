@@ -12,6 +12,7 @@ import './styles/services.css';
 import './styles/booking.css';
 import './styles/contact.css';
 import './styles/voices.css';
+import './styles/privacy.css';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

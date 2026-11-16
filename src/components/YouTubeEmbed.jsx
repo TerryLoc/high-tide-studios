@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import '../styles/yt-embed.css';
 import PropTypes from 'prop-types';
+import { hasAllowedMediaCookies } from './CookieConsent';
 
 function normalizeYouTubeId(value) {
   if (!value) return '';
@@ -67,6 +68,7 @@ export default function YouTubeEmbed({
 }) {
   const [isLoaded, setIsLoaded] = useState(false);
   const [thumbnailIndex, setThumbnailIndex] = useState(0);
+  const [mediaAllowed, setMediaAllowed] = useState(hasAllowedMediaCookies);
   const resolvedVideoId = normalizeYouTubeId(videoId);
   const resolvedFallbackThumbnail = normalizeAssetPath(fallbackThumbnail);
 
@@ -79,9 +81,24 @@ export default function YouTubeEmbed({
     setThumbnailIndex(0);
   }, [resolvedVideoId, resolvedFallbackThumbnail]);
 
-  const handleLoad = useCallback(() => {
-    setIsLoaded(true);
+  useEffect(() => {
+    const syncConsent = () => setMediaAllowed(hasAllowedMediaCookies());
+    window.addEventListener('hts:cookie-consent-updated', syncConsent);
+    return () =>
+      window.removeEventListener('hts:cookie-consent-updated', syncConsent);
   }, []);
+
+  const handleLoad = useCallback(() => {
+    if (!mediaAllowed) {
+      window.dispatchEvent(
+        new CustomEvent('hts:open-cookie-preferences', {
+          detail: { category: 'media' },
+        }),
+      );
+      return;
+    }
+    setIsLoaded(true);
+  }, [mediaAllowed]);
 
   const handleThumbnailError = useCallback(() => {
     setThumbnailIndex((current) => {
@@ -98,11 +115,15 @@ export default function YouTubeEmbed({
   // Show thumbnail with play button until clicked
   return (
     <div className="yt-embed-wrapper mb-3">
-      {!isLoaded ? (
+      {!isLoaded || !mediaAllowed ? (
         <button
           onClick={handleLoad}
           className="youtube-thumbnail-btn"
-          aria-label={`Play video with YouTube: ${title}`}
+          aria-label={
+            mediaAllowed
+              ? `Play video with YouTube: ${title}`
+              : `Allow embedded media to play: ${title}`
+          }
           style={{
             border: 'none',
             cursor: 'pointer',
@@ -132,7 +153,11 @@ export default function YouTubeEmbed({
           {!thumbnailUrl && (
             <span className="youtube-placeholder">
               <span className="youtube-placeholder-title">{title}</span>
-              <span className="youtube-placeholder-note">Loads from YouTube when played</span>
+              <span className="youtube-placeholder-note">
+                {mediaAllowed
+                  ? 'Loads from YouTube when played'
+                  : 'Allow embedded media in cookie settings to play'}
+              </span>
             </span>
           )}
           <span className="youtube-play-icon" aria-hidden="true">

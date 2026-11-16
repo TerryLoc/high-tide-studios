@@ -236,7 +236,7 @@ function IntroOfferModal() {
           Available until 31st December 2026 · New &amp; returning clients
         </p>
         <Link
-          to="/contact?enquiry=podcast-intro"
+          to="/contact/?enquiry=podcast-intro"
           style={modalStyles.cta}
           onClick={close}>
           Book Your Session

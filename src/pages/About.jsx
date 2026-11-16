@@ -194,7 +194,7 @@ export default function About() {
                     {siteConfig.contact.email}
                   </a>
                 </p>
-                <Link to="/contact" className="ht-btn-primary">
+                <Link to="/contact/" className="ht-btn-primary">
                   <i className="bi bi-calendar-check" aria-hidden="true" />
                   Get in Touch
                 </Link>

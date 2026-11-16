@@ -1,292 +1,431 @@
-import { FadeInUp, FadeIn } from '../components/AnimatedSection';
-import { siteConfig } from '../config/site';
+import { FadeIn, FadeInUp } from '../components/AnimatedSection';
 import SEO from '../components/SEO';
+import { siteConfig } from '../config/site';
 
-/**
- * Privacy Policy page - GDPR compliant
- */
+const updatedDate = '16 November 2026';
+
+const sections = [
+  ['controller', 'Who is responsible'],
+  ['information', 'Information we collect'],
+  ['use', 'How and why we use it'],
+  ['cookies', 'Cookies and similar storage'],
+  ['sharing', 'Who receives information'],
+  ['transfers', 'International transfers'],
+  ['retention', 'How long we keep information'],
+  ['rights', 'Your privacy rights'],
+  ['security', 'Security'],
+  ['children', 'Children and automated decisions'],
+  ['changes', 'Changes to this notice'],
+  ['contact', 'Contact us'],
+];
+
 export default function Privacy() {
   const { name, contact, url } = siteConfig;
+
+  const openCookiePreferences = () => {
+    window.dispatchEvent(new Event('hts:open-cookie-preferences'));
+  };
 
   return (
     <>
       <SEO page="privacy" />
 
-      {/* Hero Section */}
-      <section className="bg-dark text-white py-5">
-        <div className="container py-4">
+      <section className="ht-privacy-hero">
+        <div className="container">
           <FadeInUp>
-            <h1 className="display-4 fw-bold mb-3">Privacy Policy</h1>
-            <p className="lead text-white-50">Last updated: 10 July 2026</p>
+            <p className="ht-eyebrow">Your information, handled with care</p>
+            <h1 className="ht-privacy-title">Privacy &amp; Cookie Policy</h1>
+            <p className="ht-privacy-lead">
+              A clear explanation of the information used when you visit
+              High Tide Studios, contact us or request a booking.
+            </p>
+            <p className="ht-privacy-updated">
+              Last updated: <time dateTime="2026-11-16">{updatedDate}</time>
+            </p>
           </FadeInUp>
         </div>
       </section>
 
-      {/* Content */}
-      <section className="py-5">
+      <section className="ht-privacy-section">
         <div className="container">
           <div className="row justify-content-center">
-            <div className="col-lg-8">
+            <div className="col-12 col-xl-10">
               <FadeIn>
-                <div className="privacy-content">
-                  <h2>1. Introduction</h2>
-                  <p>
-                    {name} ("we", "us" or "our") is committed to protecting your
-                    privacy. This Privacy Policy explains how we collect, use
-                    and safeguard your information when you visit our website at{' '}
-                    {url}.
-                  </p>
-                  <h3>Data Controller</h3>
-                  <p>
-                    The data controller responsible for your personal data is
-                    High Tide Studios, reachable at the contact details in
-                    Section 11 below.
-                  </p>
-                  <h2>2. Information We Collect</h2>
-                  <h3>Information You Provide</h3>
-                  <p>When you use our contact or booking forms, we collect:</p>
-                  <ul>
-                    <li>Name</li>
-                    <li>Email address</li>
-                    <li>Phone number (optional)</li>
-                    <li>Company/Organisation name (optional)</li>
-                    <li>Message content</li>
-                    <li>Preferred booking dates</li>
-                  </ul>
+                <div className="ht-privacy-layout">
+                  <nav className="ht-privacy-nav" aria-label="On this page">
+                    <h2>On this page</h2>
+                    <ol>
+                      {sections.map(([id, label]) => (
+                        <li key={id}>
+                          <a href={`#${id}`}>{label}</a>
+                        </li>
+                      ))}
+                    </ol>
+                    <button
+                      type="button"
+                      className="ht-privacy-settings"
+                      onClick={openCookiePreferences}>
+                      <i className="bi bi-sliders" aria-hidden="true" />
+                      Cookie settings
+                    </button>
+                  </nav>
 
-                  <h3>Information Collected Automatically</h3>
-                  <p>
-                    Our hosting infrastructure may record standard server-access
-                    logs (IP address, browser type and requested URL) for
-                    security and uptime monitoring purposes. We do not use
-                    analytics platforms or behavioural profiling tools on this
-                    website. If you allow marketing cookies, the Meta Pixel
-                    (see Cookies below) records your visit for advertising
-                    measurement; otherwise no data is collected automatically
-                    for marketing purposes.
-                  </p>
+                  <article className="ht-privacy-card">
+                    <p className="ht-privacy-intro">
+                      This notice describes how {name} (&quot;we&quot;, &quot;us&quot;
+                      or &quot;our&quot;) handles personal information in
+                      connection with <a href={url}>{url}</a>. It covers our
+                      website forms, browser storage, embedded media and
+                      marketing technology. It does not replace the privacy
+                      notices of third-party services you choose to use.
+                    </p>
 
-                  <h2>3. Cookies</h2>
-                  <p>
-                    Cookies and similar technologies are small files or browser
-                    storage entries stored on your device. We use them only
-                    where they are needed or where you choose to load an
-                    optional third-party service.
-                  </p>
-                  <ul>
-                    <li>
-                      <strong>Essential storage:</strong> Remember your cookie
-                      preference so we do not ask on every visit
-                    </li>
-                    <li>
-                      <strong>Optional embedded media:</strong> YouTube or
-                      Google Maps may set cookies or use similar technologies
-                      when you choose to play a video or load the map
-                    </li>
-                    <li>
-                      <strong>Marketing (Meta Pixel):</strong> Only if you
-                      choose &quot;Accept all&quot;, we load the Meta Pixel from
-                      Meta Platforms Ireland Ltd. It records your visit to our
-                      pages so we can measure and improve our Facebook and
-                      Instagram advertising
-                    </li>
-                  </ul>
-                  <p>
-                    We do not run analytics or advertising cookies unless you
-                    allow them. You can also control cookies through your
-                    browser settings.
-                  </p>
+                    <section id="controller">
+                      <h2>1. Who is responsible</h2>
+                      <p>
+                        The data controller for information collected through
+                        this website is {name}. You can contact us using the
+                        details in <a href="#contact">Section 12</a>.
+                      </p>
+                    </section>
 
-                  <h3>Cookie Preferences</h3>
-                  <p>
-                    When you first visit our site, you'll see a cookie banner
-                    asking whether you want to allow optional embedded media
-                    and marketing cookies. Your choice is stored locally and
-                    remembered for future visits. You can change your preference
-                    at any time from the Cookie settings link in the footer.
-                  </p>
+                    <section id="information">
+                      <h2>2. Information we collect</h2>
+                      <h3>Information you provide</h3>
+                      <ul>
+                        <li>
+                          <strong>Contact enquiries:</strong> your name, email
+                          address, message, and any optional phone number or
+                          service interest you provide.
+                        </li>
+                        <li>
+                          <strong>Booking requests:</strong> your name, email,
+                          phone number, selected package and preferred dates,
+                          plus any optional company name or notes. The form
+                          also records your acknowledgement of the deposit
+                          terms.
+                        </li>
+                        <li>
+                          <strong>Enquiries through Meta ads:</strong> if you
+                          submit an enquiry using a form on a Facebook or
+                          Instagram ad, Meta collects the information shown in
+                          that form and may share your submitted details with
+                          us so we can respond. The fields depend on the form
+                          you complete.
+                        </li>
+                        <li>
+                          <strong>Follow-up:</strong> information you include
+                          in later correspondence with us.
+                        </li>
+                      </ul>
 
-                  <h2>4. How We Use Your Information</h2>
-                  <p>We use the information we collect to:</p>
-                  <ul>
-                    <li>Respond to your enquiries and booking requests</li>
-                    <li>Provide and maintain our services</li>
-                    <li>
-                      Send booking confirmations and relevant communications
-                    </li>
-                    <li>Improve our website and services</li>
-                    <li>Comply with legal obligations</li>
-                  </ul>
+                      <h3>Information handled when you use the site</h3>
+                      <ul>
+                        <li>
+                          Our hosting provider may process technical request
+                          information such as IP address, browser and device
+                          details, requested pages and access times for
+                          delivery, security and troubleshooting.
+                        </li>
+                        <li>
+                          Your cookie choice is stored in your browser&apos;s
+                          local storage. The preference records whether you
+                          allowed embedded media and marketing, and expires
+                          after 12 months.
+                        </li>
+                        <li>
+                          The Meta Pixel is separate from Meta ad lead forms.
+                          If you consent to marketing on this website, the
+                          Pixel may send Meta page-view and browser/device
+                          information, including the page visited and
+                          technical identifiers.
+                        </li>
+                      </ul>
+                    </section>
 
-                  <h2>5. Third-Party Services</h2>
-                  <p>We use the following third-party services:</p>
-                  <ul>
-                    <li>
-                      <strong>EmailJS:</strong> To process contact and booking
-                      form submissions. View their{' '}
-                      <a
-                        href="https://www.emailjs.com/legal/privacy-policy/"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        privacy policy
-                      </a>
-                      .
-                    </li>
-                    <li>
-                      <strong>YouTube:</strong> For embedded video content. View
-                      their{' '}
-                      <a
-                        href="https://policies.google.com/privacy"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        privacy policy
-                      </a>
-                      .
-                    </li>
-                  </ul>
+                    <section id="use">
+                      <h2>3. How and why we use it</h2>
+                      <div className="ht-privacy-table-wrap">
+                        <table className="ht-privacy-table">
+                          <thead>
+                            <tr>
+                              <th scope="col">Purpose</th>
+                              <th scope="col">Information</th>
+                              <th scope="col">Legal basis</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>Reply to enquiries and prepare bookings</td>
+                              <td>
+                                Contact and booking form details, including
+                                details submitted through Meta ad lead forms
+                              </td>
+                              <td>
+                                Steps requested by you before entering a
+                                contract; contract performance where applicable
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>Operate, secure and troubleshoot the site</td>
+                              <td>Technical request and security logs</td>
+                              <td>Legitimate interests in a secure service</td>
+                            </tr>
+                            <tr>
+                              <td>Remember and apply your privacy choices</td>
+                              <td>Cookie preference stored in your browser</td>
+                              <td>
+                                Necessary to respect and record your choices
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>Measure advertising performance</td>
+                              <td>Meta Pixel events and technical identifiers</td>
+                              <td>Your consent, which you can withdraw</td>
+                            </tr>
+                            <tr>
+                              <td>Meet legal and accounting obligations</td>
+                              <td>Relevant booking and transaction records</td>
+                              <td>Compliance with a legal obligation</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <p>
+                        You can withdraw consent at any time through{' '}
+                        <button
+                          type="button"
+                          className="ht-privacy-inline-button"
+                          onClick={openCookiePreferences}>
+                          Cookie settings
+                        </button>
+                        . Withdrawal does not affect processing that took place
+                        before you changed your choice.
+                      </p>
+                    </section>
 
-                  <h2>6. Data Retention</h2>
-                  <p>
-                    We retain your personal information only for as long as
-                    necessary to fulfil the purposes outlined in this policy,
-                    unless a longer retention period is required by law.
-                  </p>
+                    <section id="cookies">
+                      <h2>4. Cookies and similar storage</h2>
+                      <p>
+                        We use browser storage to remember your choices.
+                        Optional services are kept off until you opt in to
+                        their category. You can choose categories separately
+                        and change your choice later using the Cookie settings
+                        link in the footer.
+                      </p>
+                      <div className="ht-privacy-table-wrap">
+                        <table className="ht-privacy-table">
+                          <thead>
+                            <tr>
+                              <th scope="col">Category</th>
+                              <th scope="col">What it does</th>
+                              <th scope="col">When it runs</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>Essential storage</td>
+                              <td>
+                                Saves the consent choice in local storage for
+                                up to 12 months.
+                              </td>
+                              <td>Always, to remember your choice</td>
+                            </tr>
+                            <tr>
+                              <td>Embedded media</td>
+                              <td>
+                                Enables YouTube video embeds and the Google Maps
+                                frame. Those providers may use their own cookies
+                                or similar technologies.
+                              </td>
+                              <td>
+                                After you allow media and then choose to play a
+                                video or load the map
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>Marketing</td>
+                              <td>
+                                Enables the Meta Pixel to measure visits and
+                                advertising performance on Facebook and
+                                Instagram.
+                              </td>
+                              <td>Only after you allow marketing</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <p>
+                        YouTube uses a privacy-enhanced embed domain, but
+                        loading a video still connects your browser to Google.
+                        These providers may receive technical information such
+                        as your IP address. You can also manage cookies in your
+                        browser; blocking essential storage may prevent the
+                        site from remembering your choice.
+                      </p>
+                    </section>
 
-                  <h2>7. Your Rights (GDPR)</h2>
-                  <p>Under GDPR, you have the right to:</p>
-                  <ul>
-                    <li>
-                      <strong>Access:</strong> Request a copy of your personal
-                      data
-                    </li>
-                    <li>
-                      <strong>Rectification:</strong> Request correction of
-                      inaccurate data
-                    </li>
-                    <li>
-                      <strong>Erasure:</strong> Request deletion of your data
-                      ("right to be forgotten")
-                    </li>
-                    <li>
-                      <strong>Restriction:</strong> Request restriction of
-                      processing
-                    </li>
-                    <li>
-                      <strong>Portability:</strong> Request transfer of your
-                      data
-                    </li>
-                    <li>
-                      <strong>Object:</strong> Object to processing of your data
-                    </li>
-                    <li>
-                      <strong>Withdraw consent:</strong> Where processing is
-                      based on consent, you may withdraw it at any time without
-                      affecting the lawfulness of prior processing
-                    </li>
-                  </ul>
-                  <p>
-                    To exercise any of these rights, please contact us using the
-                    details below. You also have the right to lodge a complaint
-                    with the supervisory authority:
-                  </p>
-                  <ul className="list-unstyled">
-                    <li>
-                      <strong>Data Protection Commission (Ireland)</strong>
-                    </li>
-                    <li>21 Fitzwilliam Square South, Dublin 2, D02 RD28</li>
-                    <li>
-                      Web:{' '}
-                      <a
-                        href="https://www.dataprotection.ie"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        www.dataprotection.ie
-                      </a>
-                    </li>
-                    <li>Phone: +353 (0)1 765 0100</li>
-                  </ul>
+                    <section id="sharing">
+                      <h2>5. Who receives information</h2>
+                      <p>
+                        We share information only as needed to operate the site
+                        and respond to you. Depending on the feature you use,
+                        providers may include:
+                      </p>
+                      <ul>
+                        <li>
+                          <strong>Netlify:</strong> website hosting and
+                          technical delivery logs.
+                        </li>
+                        <li>
+                          <strong>EmailJS:</strong> transmission of contact and
+                          booking form submissions made on this website to our
+                          email service. See the{' '}
+                          <a
+                            href="https://www.emailjs.com/legal/privacy-policy/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            EmailJS privacy policy
+                          </a>
+                          .
+                        </li>
+                        <li>
+                          <strong>Google:</strong> Google Maps and YouTube when
+                          you allow and request embedded media. See{' '}
+                          <a
+                            href="https://policies.google.com/privacy"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Google&apos;s privacy policy
+                          </a>
+                          .
+                        </li>
+                        <li>
+                          <strong>Meta:</strong> when you respond to one of our
+                          Facebook or Instagram ads using a Meta lead form,
+                          Meta collects the form information and may provide
+                          your submitted enquiry details to us. Meta also
+                          operates the separate Meta Pixel on this website,
+                          which is enabled only if you allow marketing. See{' '}
+                          <a
+                            href="https://www.facebook.com/privacy/policy/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Meta&apos;s privacy policy
+                          </a>
+                          .
+                        </li>
+                      </ul>
+                      <p>
+                        We do not sell your contact or booking details. When
+                        you follow an external link, that destination handles
+                        your information under its own terms.
+                      </p>
+                    </section>
 
-                  <h2>8. Data Security</h2>
-                  <p>
-                    We implement appropriate technical and organisational
-                    measures to protect your personal information. However, no
-                    method of transmission over the Internet is 100% secure.
-                  </p>
+                    <section id="transfers">
+                      <h2>6. International transfers</h2>
+                      <p>
+                        Some service providers may process information outside
+                        the European Economic Area. Where this applies, the
+                        transfer must use a safeguard permitted by applicable
+                        data protection law. Contact us if you would like
+                        information about the safeguards for a particular
+                        provider.
+                      </p>
+                    </section>
 
-                  <h2>9. Children's Privacy</h2>
-                  <p>
-                    Our website is not intended for children under 16. We do not
-                    knowingly collect personal information from children.
-                  </p>
+                    <section id="retention">
+                      <h2>7. How long we keep information</h2>
+                      <p>
+                        We keep enquiry information while we handle the request
+                        and for a reasonable period afterwards in case we need
+                        to follow up. Booking, accounting and other business
+                        records may be kept for the period required by law or
+                        needed to establish or defend legal claims. Technical
+                        logs and provider-held data are retained under the
+                        relevant hosting or service-provider settings and
+                        policies. We review information and delete or
+                        anonymise it when it is no longer needed.
+                      </p>
+                    </section>
 
-                  <h2>10. Changes to This Policy</h2>
-                  <p>
-                    We may update this Privacy Policy from time to time. We will
-                    notify you of any changes by posting the new policy on this
-                    page and updating the "Last updated" date.
-                  </p>
+                    <section id="rights">
+                      <h2>8. Your privacy rights</h2>
+                      <p>
+                        Depending on the circumstances, you may ask us to
+                        access, correct, erase or restrict your personal data;
+                        receive certain data in a portable format; or object to
+                        processing based on legitimate interests. Where we
+                        rely on consent, you can withdraw it at any time.
+                      </p>
+                      <p>
+                        Contact us using the details below to make a request.
+                        You also have the right to complain to the Irish Data
+                        Protection Commission at{' '}
+                        <a
+                          href="https://www.dataprotection.ie/"
+                          target="_blank"
+                          rel="noopener noreferrer">
+                          dataprotection.ie
+                        </a>
+                        . We would appreciate the chance to address your
+                        concern first.
+                      </p>
+                    </section>
 
-                  <h2>11. Contact Us</h2>
-                  <p>
-                    If you have any questions about this Privacy Policy or wish
-                    to exercise your data protection rights, please contact us:
-                  </p>
-                  <ul className="list-unstyled">
-                    <li>
-                      <strong>Email:</strong> {contact.email}
-                    </li>
-                    <li>
-                      <strong>Phone:</strong> {contact.phone}
-                    </li>
-                    <li>
-                      <strong>Address:</strong> {contact.address}
-                    </li>
-                  </ul>
+                    <section id="security">
+                      <h2>9. Security</h2>
+                      <p>
+                        We use reasonable technical and organisational
+                        safeguards to protect information. Online transmission
+                        and storage cannot be guaranteed to be completely
+                        secure. If you believe information you sent us has
+                        been compromised, please contact us promptly.
+                      </p>
+                    </section>
+
+                    <section id="children">
+                      <h2>10. Children and automated decisions</h2>
+                      <p>
+                        This website is intended for people enquiring about
+                        studio services and is not directed at children. We do
+                        not knowingly seek personal information from children.
+                        We do not make decisions about you using solely
+                        automated processing that produce legal or similarly
+                        significant effects.
+                      </p>
+                    </section>
+
+                    <section id="changes">
+                      <h2>11. Changes to this notice</h2>
+                      <p>
+                        We may update this notice when our services or
+                        information practices change. The latest version and
+                        its review date will be published on this page.
+                      </p>
+                    </section>
+
+                    <section id="contact">
+                      <h2>12. Contact us</h2>
+                      <p>
+                        For privacy questions or requests, contact High Tide
+                        Studios:
+                      </p>
+                      <address className="ht-privacy-contact">
+                        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                        <a href={`tel:${contact.phoneRaw}`}>{contact.phone}</a>
+                        <span>{contact.address}</span>
+                        <span>{contact.location}, Ireland</span>
+                      </address>
+                    </section>
+                  </article>
                 </div>
               </FadeIn>
             </div>
           </div>
         </div>
       </section>
-
-      <style>{`
-        .privacy-content h2 {
-          margin-top: 2rem;
-          margin-bottom: 1rem;
-          font-size: 1.5rem;
-          font-weight: 600;
-        }
-
-        .privacy-content h3 {
-          margin-top: 1.5rem;
-          margin-bottom: 0.75rem;
-          font-size: 1.2rem;
-          font-weight: 500;
-        }
-
-        .privacy-content p,
-        .privacy-content li {
-          color: #555;
-          line-height: 1.7;
-        }
-
-        .privacy-content ul {
-          padding-left: 1.5rem;
-          margin-bottom: 1rem;
-        }
-
-        .privacy-content li {
-          margin-bottom: 0.5rem;
-        }
-
-        .privacy-content a {
-          color: var(--primary, #7c3aed);
-        }
-
-        .privacy-content a:hover {
-          text-decoration: underline;
-        }
-      `}</style>
     </>
   );
 }

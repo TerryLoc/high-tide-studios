@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect } from 'react';
 import { FadeInUp, FadeIn } from '../components/AnimatedSection';
 import { siteConfig } from '../config/site';
 import {
@@ -13,6 +13,7 @@ import {
 } from '../config/emailContent';
 import SEO from '../components/SEO';
 import emailjs from '@emailjs/browser';
+import { hasAllowedMediaCookies } from '../components/CookieConsent';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -25,7 +26,31 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [mapLoaded, setMapLoaded] = useState(false);
+  const [mediaAllowed, setMediaAllowed] = useState(hasAllowedMediaCookies);
   const [errors, setErrors] = useState({});
+
+  useEffect(() => {
+    const syncConsent = () => {
+      const allowed = hasAllowedMediaCookies();
+      setMediaAllowed(allowed);
+      if (!allowed) setMapLoaded(false);
+    };
+    window.addEventListener('hts:cookie-consent-updated', syncConsent);
+    return () =>
+      window.removeEventListener('hts:cookie-consent-updated', syncConsent);
+  }, []);
+
+  const handleLoadMap = () => {
+    if (!mediaAllowed) {
+      window.dispatchEvent(
+        new CustomEvent('hts:open-cookie-preferences', {
+          detail: { category: 'media' },
+        }),
+      );
+      return;
+    }
+    setMapLoaded(true);
+  };
 
   // Previously the raw service id (e.g. "bronze") was sent as the subject —
   // readable in the form's own state, but meaningless in an email ("Service
@@ -479,7 +504,7 @@ export default function Contact() {
                         <button
                           type="button"
                           className="ht-btn-primary"
-                          onClick={() => setMapLoaded(true)}>
+                          onClick={handleLoadMap}>
                           <i className="bi bi-map" aria-hidden="true" />
                           Load Map
                         </button>

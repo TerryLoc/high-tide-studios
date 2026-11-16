@@ -121,7 +121,7 @@ export default function AnnouncementBanner() {
         remaining
         <span className="ht-banner-sep">·</span>
         <Link
-          to="/services"
+          to="/services/"
           state={{ showOffer: true }}
           className="ht-banner-link">
           Book Now →

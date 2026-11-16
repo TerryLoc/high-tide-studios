@@ -62,7 +62,7 @@ export default function NotFound() {
                 <i className="bi bi-house" aria-hidden="true" />
                 Back to Home
               </Link>
-              <Link to="/contact" className="ht-btn-outline">
+              <Link to="/contact/" className="ht-btn-outline">
                 <i className="bi bi-envelope" aria-hidden="true" />
                 Contact Us
               </Link>

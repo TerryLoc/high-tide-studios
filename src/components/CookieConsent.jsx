@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 
 const COOKIE_CONSENT_KEY = 'hts_cookie_consent';
-const COOKIE_CONSENT_VERSION = '2026-10-12';
+const COOKIE_CONSENT_VERSION = '2026-11-16';
 
 const createConsent = (media, marketing = false) => ({
   version: COOKIE_CONSENT_VERSION,
@@ -45,11 +45,17 @@ const saveConsent = (media, marketing) => {
 };
 
 /**
- * GDPR-compliant cookie consent banner
- * Shows on first visit, remembers user preference
+ * Collects and remembers consent for optional media and marketing features.
  */
 export default function CookieConsent() {
   const [showBanner, setShowBanner] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [mediaAllowed, setMediaAllowed] = useState(
+    () => readConsent()?.media ?? false,
+  );
+  const [marketingAllowed, setMarketingAllowed] = useState(
+    () => readConsent()?.marketing ?? false,
+  );
 
   useEffect(() => {
     if (!readConsent()) {
@@ -59,7 +65,13 @@ export default function CookieConsent() {
   }, []);
 
   useEffect(() => {
-    const openPreferences = () => setShowBanner(true);
+    const openPreferences = (event) => {
+      const saved = readConsent();
+      setMediaAllowed(Boolean(event.detail?.category === 'media' || saved?.media));
+      setMarketingAllowed(saved?.marketing ?? false);
+      setShowSettings(true);
+      setShowBanner(true);
+    };
     window.addEventListener('hts:open-cookie-preferences', openPreferences);
     return () =>
       window.removeEventListener(
@@ -71,11 +83,23 @@ export default function CookieConsent() {
   const handleAcceptAll = useCallback(() => {
     saveConsent(true, true);
     setShowBanner(false);
+    setShowSettings(false);
   }, []);
 
   const handleEssentialOnly = useCallback(() => {
     saveConsent(false, false);
     setShowBanner(false);
+    setShowSettings(false);
+  }, []);
+
+  const handleSavePreferences = useCallback(() => {
+    saveConsent(mediaAllowed, marketingAllowed);
+    setShowBanner(false);
+    setShowSettings(false);
+  }, [mediaAllowed, marketingAllowed]);
+
+  const handleCustomize = useCallback(() => {
+    setShowSettings(true);
   }, []);
 
   if (!showBanner) return null;
@@ -91,34 +115,99 @@ export default function CookieConsent() {
         <div className="cookie-consent-content">
           <div className="cookie-consent-text">
             <p id="cookie-consent-description" className="mb-2">
-              We use essential storage to remember your choice. With your
-              permission we also load embedded media (YouTube, Google Maps) and
-              the Meta Pixel, which helps us measure and improve our
-              advertising on Facebook and Instagram.{' '}
-              <Link to="/privacy" className="cookie-consent-link">
+              Essential browser storage remembers your choice. You can choose
+              whether to load embedded media and the Meta Pixel for advertising
+              measurement.{' '}
+              <Link to="/privacy/" className="cookie-consent-link">
                 Learn more
               </Link>
             </p>
             <p className="cookie-consent-note mb-0">
-              Nothing optional is loaded unless you choose &quot;Accept
-              all&quot;. You can change your mind at any time from the footer.
+              YouTube and Google Maps are loaded only after media consent and
+              your request. The Meta Pixel is loaded only after marketing
+              consent.
             </p>
           </div>
           <div className="cookie-consent-buttons">
-            <button
-              onClick={handleEssentialOnly}
-              className="btn btn-outline-light btn-sm me-2"
-              aria-label="Use essential cookies only">
-              Essential only
-            </button>
-            <button
-              onClick={handleAcceptAll}
-              className="btn btn-light btn-sm"
-              aria-label="Accept media and marketing cookies">
-              Accept all
-            </button>
+            {!showSettings ? (
+              <>
+                <button
+                  onClick={handleEssentialOnly}
+                  className="btn btn-outline-light btn-sm"
+                  aria-label="Use essential storage only">
+                  Essential only
+                </button>
+                <button
+                  onClick={handleCustomize}
+                  className="btn btn-outline-light btn-sm">
+                  Customize
+                </button>
+                <button
+                  onClick={handleAcceptAll}
+                  className="btn btn-light btn-sm"
+                  aria-label="Accept all optional cookies">
+                  Accept all
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  onClick={handleEssentialOnly}
+                  className="btn btn-outline-light btn-sm">
+                  Essential only
+                </button>
+                <button
+                  onClick={handleSavePreferences}
+                  className="btn btn-outline-light btn-sm">
+                  Save choices
+                </button>
+                <button
+                  onClick={handleAcceptAll}
+                  className="btn btn-light btn-sm">
+                  Accept all
+                </button>
+              </>
+            )}
           </div>
         </div>
+        {showSettings && (
+          <fieldset className="cookie-consent-options">
+            <legend>Optional categories</legend>
+            <label>
+              <input type="checkbox" checked disabled />
+              <span>
+                <strong>Essential storage</strong>
+                <small>Remembers your consent choice; always active.</small>
+              </span>
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={mediaAllowed}
+                onChange={(event) => setMediaAllowed(event.target.checked)}
+              />
+              <span>
+                <strong>Embedded media</strong>
+                <small>
+                  Allows YouTube videos and Google Maps to load when requested.
+                </small>
+              </span>
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={marketingAllowed}
+                onChange={(event) => setMarketingAllowed(event.target.checked)}
+              />
+              <span>
+                <strong>Marketing</strong>
+                <small>
+                  Allows the Meta Pixel to measure advertising performance.
+                </small>
+              </span>
+            </label>
+          </fieldset>
+        )}
       </div>
 
       <style>{`
@@ -178,8 +267,50 @@ export default function CookieConsent() {
 
         .cookie-consent-buttons {
           display: flex;
+          flex-wrap: wrap;
           gap: 0.5rem;
           flex-shrink: 0;
+        }
+
+        .cookie-consent-options {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          gap: 0.75rem 1.5rem;
+          margin: 1rem 0 0;
+          padding: 1rem;
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          color: #fff;
+        }
+
+        .cookie-consent-options legend {
+          float: none;
+          width: auto;
+          margin: 0;
+          padding: 0 0.4rem;
+          color: var(--hts-accent-light, #d4bc7a);
+          font-size: 0.85rem;
+        }
+
+        .cookie-consent-options label {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.65rem;
+          cursor: pointer;
+        }
+
+        .cookie-consent-options input {
+          margin-top: 0.25rem;
+          accent-color: var(--hts-accent, #c9a959);
+        }
+
+        .cookie-consent-options strong,
+        .cookie-consent-options small {
+          display: block;
+        }
+
+        .cookie-consent-options small {
+          margin-top: 0.15rem;
+          color: rgba(255, 255, 255, 0.72);
         }
 
         .cookie-consent .btn-outline-light {
@@ -200,6 +331,12 @@ export default function CookieConsent() {
           .cookie-consent-buttons {
             width: 100%;
             justify-content: center;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .cookie-consent {
+            animation: none;
           }
         }
       `}</style>

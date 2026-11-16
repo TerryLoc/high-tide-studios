@@ -30,12 +30,12 @@ export default function Navigation() {
 
   const navLinks = [
     { to: '/', label: 'Home' },
-    { to: '/about', label: 'About' },
-    { to: '/clients', label: 'Clients' },
-    { to: '/voices', label: 'Voices' },
-    { to: '/services', label: 'Services' },
-    { to: '/booking', label: 'Book Now' },
-    { to: '/contact', label: 'Contact' },
+    { to: '/about/', label: 'About' },
+    { to: '/clients/', label: 'Clients' },
+    { to: '/voices/', label: 'Voices' },
+    { to: '/services/', label: 'Services' },
+    { to: '/booking/', label: 'Book Now' },
+    { to: '/contact/', label: 'Contact' },
   ];
 
   return (

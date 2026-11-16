@@ -66,11 +66,11 @@ export default function Home() {
           </FadeInUp>
           <FadeInUp delay={0.4}>
             <div className="d-flex gap-3 justify-content-center flex-wrap">
-              <Link to="/services" className="ht-btn-primary">
+              <Link to="/services/" className="ht-btn-primary">
                 <i className="bi bi-calendar-check" aria-hidden="true" />
                 Our Services
               </Link>
-              <Link to="/clients" className="ht-btn-outline">
+              <Link to="/clients/" className="ht-btn-outline">
                 <i className="bi bi-play-circle" aria-hidden="true" />
                 View Our Work
               </Link>
@@ -376,7 +376,7 @@ export default function Home() {
               where it could go.
             </p>
             <Link
-              to="/contact"
+              to="/contact/"
               className="ht-btn-primary ht-btn-primary--light">
               <i className="bi bi-envelope" aria-hidden="true" />
               Tell Us Your Story

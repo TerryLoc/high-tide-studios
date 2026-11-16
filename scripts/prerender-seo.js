@@ -122,6 +122,7 @@ function createNotFoundPage(shellHtml) {
     .replace(/<link rel="canonical"[^>]*\/?>/i, '')
     .replace(/<link rel="alternate"[^>]*\/?>/gi, '')
     .replace(/<meta property="og:url"[^>]*\/?>/i, '')
+    .replace(/<meta name="twitter:url"[^>]*\/?>/i, '')
     .replace(
       '<div id="root"></div>',
       '<div id="root"><main><h1>Page not found</h1><p>The page you are looking for could not be found.</p><a href="/">Return to High Tide Studios</a></main></div>',

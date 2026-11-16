@@ -22,7 +22,9 @@ export default function SEO({
     ? finalTitle
     : `${finalTitle} | ${siteConfig.name}`;
   const cleanPath =
-    location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '');
+    location.pathname === '/'
+      ? '/'
+      : `/${location.pathname.split('/').filter(Boolean).join('/')}/`;
   const canonicalUrl = `${siteConfig.url}${cleanPath}`;
   const finalImage = `${siteConfig.url}${siteConfig.seo.ogImage}`;
 
@@ -71,7 +73,6 @@ export default function SEO({
     setMeta('og:site_name', siteConfig.fullName, true);
     setMeta('og:title', brandedTitle, true);
     setMeta('og:description', finalDescription, true);
-    setMeta('og:url', canonicalUrl, true);
     setMeta('og:image', finalImage, true);
     setMeta('og:image:secure_url', finalImage, true);
     setMeta('og:image:type', 'image/jpeg', true);
@@ -84,49 +85,67 @@ export default function SEO({
     );
     setMeta('og:locale', 'en_IE', true);
 
-    setLink('canonical', canonicalUrl);
-    setLink('alternate', canonicalUrl, { hreflang: 'en-IE' });
-    setLink('alternate', canonicalUrl, { hreflang: 'x-default' });
+    setMeta('twitter:card', 'summary_large_image');
+    setMeta('twitter:title', brandedTitle);
+    setMeta('twitter:description', finalDescription);
+    setMeta('twitter:image', finalImage);
+    setMeta(
+      'twitter:image:alt',
+      `${siteConfig.name} — Professional Podcast & Video Studio`,
+    );
+
+    if (noIndex) {
+      document
+        .querySelectorAll('link[rel="canonical"], link[rel="alternate"]')
+        .forEach((el) => el.remove());
+      document
+        .querySelectorAll('meta[property="og:url"], meta[name="twitter:url"]')
+        .forEach((el) => el.remove());
+    } else {
+      setMeta('og:url', canonicalUrl, true);
+      setLink('canonical', canonicalUrl);
+    }
 
     const existing = document.querySelector(
       'script[data-seo="structured-data"]',
     );
     if (existing) existing.remove();
 
-    const graph = [
-      structuredData.localBusiness,
-      structuredData.website,
-      structuredData.getWebPageSchema({
-        title: brandedTitle,
-        description: finalDescription,
-        url: canonicalUrl,
-        path: cleanPath,
-      }),
-      structuredData.getBreadcrumbSchema(cleanPath),
-    ];
+    if (!noIndex) {
+      const graph = [
+        structuredData.localBusiness,
+        structuredData.website,
+        structuredData.getWebPageSchema({
+          title: brandedTitle,
+          description: finalDescription,
+          url: canonicalUrl,
+          path: cleanPath,
+        }),
+        structuredData.getBreadcrumbSchema(cleanPath),
+      ];
 
-    if (structuredDataType === 'faq' && structuredDataPayload) {
-      graph.push(structuredDataPayload);
-    } else if (structuredDataType === 'service' && structuredDataPayload) {
-      graph.push(structuredData.getServiceSchema(structuredDataPayload));
-    } else if (page === 'services') {
-      const servicesSchema = structuredData.getServicesPageSchema();
-      graph.push(...servicesSchema['@graph']);
-    } else {
-      graph.push(structuredData.getOrganizationSchema());
+      if (structuredDataType === 'faq' && structuredDataPayload) {
+        graph.push(structuredDataPayload);
+      } else if (structuredDataType === 'service' && structuredDataPayload) {
+        graph.push(structuredData.getServiceSchema(structuredDataPayload));
+      } else if (page === 'services') {
+        const servicesSchema = structuredData.getServicesPageSchema();
+        graph.push(...servicesSchema['@graph']);
+      } else {
+        graph.push(structuredData.getOrganizationSchema());
+      }
+
+      if (videoPayload) {
+        graph.push(structuredData.getVideoSchema(videoPayload));
+      }
+
+      const schema = { '@context': 'https://schema.org', '@graph': graph };
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.setAttribute('data-seo', 'structured-data');
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
     }
-
-    if (videoPayload) {
-      graph.push(structuredData.getVideoSchema(videoPayload));
-    }
-
-    const schema = { '@context': 'https://schema.org', '@graph': graph };
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.setAttribute('data-seo', 'structured-data');
-    script.textContent = JSON.stringify(schema);
-    document.head.appendChild(script);
 
     return () => {
       const s = document.querySelector('script[data-seo="structured-data"]');
