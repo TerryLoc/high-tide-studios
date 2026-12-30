@@ -210,6 +210,17 @@
   line-height: 1.5;
 }
 
+@media (max-width: 375px) {
+  .ht-human-verification-widget {
+    height: 66px;
+  }
+
+  .ht-human-verification-widget > div {
+    transform: scale(0.8);
+    transform-origin: top left;
+  }
+}
+
 /* ============================================================
    INFO CARDS
    ============================================================ */

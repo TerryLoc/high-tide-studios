@@ -2,7 +2,7 @@ import { FadeIn, FadeInUp } from '../components/AnimatedSection';
 import SEO from '../components/SEO';
 import { siteConfig } from '../config/site';
 
-const updatedDate = '16 November 2026';
+const updatedDate = '30 December 2026';
 
 const sections = [
   ['controller', 'Who is responsible'],
@@ -40,7 +40,7 @@ export default function Privacy() {
               High Tide Studios, contact us or request a booking.
             </p>
             <p className="ht-privacy-updated">
-              Last updated: <time dateTime="2026-11-16">{updatedDate}</time>
+              Last updated: <time dateTime="2026-12-30">{updatedDate}</time>
             </p>
           </FadeInUp>
         </div>
@@ -140,6 +140,12 @@ export default function Privacy() {
                           information, including the page visited and
                           technical identifiers.
                         </li>
+                        <li>
+                          Google reCAPTCHA processes technical information,
+                          including IP address and browser or device
+                          information, to protect our contact and booking
+                          forms from automated abuse.
+                        </li>
                       </ul>
                     </section>
 
@@ -168,7 +174,7 @@ export default function Privacy() {
                             </tr>
                             <tr>
                               <td>Operate, secure and troubleshoot the site</td>
-                              <td>Technical request and security logs</td>
+                              <td>Technical request and security information, including reCAPTCHA data</td>
                               <td>Legitimate interests in a secure service</td>
                             </tr>
                             <tr>
@@ -232,6 +238,14 @@ export default function Privacy() {
                               <td>Always, to remember your choice</td>
                             </tr>
                             <tr>
+                              <td>Form security</td>
+                              <td>
+                                Google reCAPTCHA may use cookies and similar
+                                technologies to detect automated abuse.
+                              </td>
+                              <td>When you open a contact or booking form</td>
+                            </tr>
+                            <tr>
                               <td>Embedded media</td>
                               <td>
                                 Enables YouTube video embeds and the Google Maps
@@ -290,8 +304,9 @@ export default function Privacy() {
                           .
                         </li>
                         <li>
-                          <strong>Google:</strong> Google Maps and YouTube when
-                          you allow and request embedded media. See{' '}
+                          <strong>Google:</strong> reCAPTCHA for form security,
+                          and Google Maps and YouTube when you allow and
+                          request embedded media. See{' '}
                           <a
                             href="https://policies.google.com/privacy"
                             target="_blank"

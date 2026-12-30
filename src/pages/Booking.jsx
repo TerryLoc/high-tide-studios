@@ -6,7 +6,6 @@ import { siteConfig } from '../config/site';
 import {
   EMAILJS_SERVICE_ID,
   EMAILJS_PUBLIC_KEY,
-  EMAILJS_CLIENT_TEMPLATE_ID,
   EMAILJS_INTERNAL_TEMPLATE_ID,
 } from '../config/email';
 import {
@@ -15,6 +14,7 @@ import {
 } from '../config/emailContent';
 import SEO from '../components/SEO';
 import emailjs from '@emailjs/browser';
+import HumanVerification from '../components/HumanVerification';
 
 export default function Booking() {
   const faqSchema = {
@@ -88,6 +88,13 @@ export default function Booking() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState({});
+  const [verification, setVerification] = useState('');
+  const [verificationAttempt, setVerificationAttempt] = useState(0);
+
+  const handleVerification = useCallback((token) => {
+    setVerification(token);
+    if (token) setErrors((prev) => ({ ...prev, verification: undefined }));
+  }, []);
 
   const unavailableDates = useMemo(
     () => [
@@ -178,9 +185,10 @@ export default function Booking() {
       newErrors.dates = 'Please select at least one preferred date';
     if (!formData.agreeDeposit)
       newErrors.agreeDeposit = 'You must agree to the deposit terms';
+    if (!verification) newErrors.verification = 'Please confirm you are human.';
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  }, [formData, selectedDates]);
+  }, [formData, selectedDates, verification]);
 
   const handleChange = useCallback(
     (e) => {
@@ -217,18 +225,16 @@ export default function Booking() {
         const depositAmount = `€${priceBreakdown.deposit}`;
         const balanceDue = `€${priceBreakdown.balance}`;
 
-        // Internal notification is the business-critical email — the studio
-        // needs to know about every booking request regardless of whether the
-        // client's confirmation copy succeeds. Send both concurrently rather
-        // than sequentially (previously one blocking call), and only fail the
-        // whole submission if the internal one fails.
-        const internalSend = emailjs.send(
+        await emailjs.send(
           EMAILJS_SERVICE_ID,
           EMAILJS_INTERNAL_TEMPLATE_ID,
           {
             to_email: 'terry@hightidestudios.ie',
             reply_to: formData.email,
+            from_email: formData.email,
+            'g-recaptcha-response': verification,
             eyebrow_text: 'New Booking Request',
+            client_eyebrow_text: 'Studio Booking',
             content_html: buildBookingInternalContent({
               fromName: formData.name,
               fromEmail: formData.email,
@@ -241,17 +247,7 @@ export default function Booking() {
               preferredDates: formattedDates,
               notes: formData.notes,
             }),
-          },
-          EMAILJS_PUBLIC_KEY,
-        );
-
-        const clientSend = emailjs.send(
-          EMAILJS_SERVICE_ID,
-          EMAILJS_CLIENT_TEMPLATE_ID,
-          {
-            from_email: formData.email,
-            eyebrow_text: 'Studio Booking',
-            content_html: buildBookingClientContent({
+            client_content_html: buildBookingClientContent({
               fromName: formData.name,
               packageTitle,
               preferredDates: formattedDates,
@@ -263,24 +259,6 @@ export default function Booking() {
           EMAILJS_PUBLIC_KEY,
         );
 
-        const [internalResult, clientResult] = await Promise.allSettled([
-          internalSend,
-          clientSend,
-        ]);
-
-        if (internalResult.status === 'rejected') {
-          throw internalResult.reason;
-        }
-        if (clientResult.status === 'rejected') {
-          // The studio still got the booking — don't block the success screen
-          // over the client's confirmation copy failing, just log it so it's
-          // visible in error tracking/console rather than silently lost.
-          console.warn(
-            'Booking client confirmation email failed to send:',
-            clientResult.reason,
-          );
-        }
-
         setSubmitted(true);
       } catch (error) {
         console.error('Booking error:', error);
@@ -288,10 +266,12 @@ export default function Booking() {
           submit: `Failed to send booking request: ${error.text || error.message || 'Unknown error'}. Please contact us directly at ${siteConfig.contact.email}`,
         });
       } finally {
+        setVerification('');
+        setVerificationAttempt((attempt) => attempt + 1);
         setIsSubmitting(false);
       }
     },
-    [formData, selectedDates, priceBreakdown, selectedPackage, validateForm],
+    [formData, selectedDates, priceBreakdown, selectedPackage, validateForm, verification],
   );
 
   const { daysInMonth, startingDay, year, month } =
@@ -712,6 +692,14 @@ export default function Booking() {
                       {errors.agreeDeposit && (
                         <p className="ht-field-error">{errors.agreeDeposit}</p>
                       )}
+                    </div>
+
+                    <div className="mb-4">
+                      <HumanVerification
+                        key={verificationAttempt}
+                        onChange={handleVerification}
+                        error={errors.verification}
+                      />
                     </div>
 
                     <button

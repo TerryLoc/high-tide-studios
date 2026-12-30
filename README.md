@@ -58,6 +58,38 @@ The production build prerenders every route listed in `public/sitemap.xml` and
 generates a noindex `404.html` page. Keep the sitemap's URLs in sync with the
 public routes in `src/App.jsx`.
 
+### Contact and booking spam protection
+
+The forms require Google reCAPTCHA v2 and EmailJS must enforce it. A checkbox
+alone does not protect the EmailJS API. Deployment requires dashboard changes:
+
+1. Register a **reCAPTCHA v2 "I'm not a robot" Checkbox** site with Google for
+   the production domain and any development/test domains. Set the build
+   environment variable `REACT_APP_RECAPTCHA_SITE_KEY` to its **site key**.
+   Never put the secret key in this repository or the browser build. Without a
+   site key, both forms deliberately refuse to send.
+2. In EmailJS, enable **reCAPTCHA V2 verification** with the corresponding
+   secret key in the Settings of **both** templates configured in
+   `src/config/email.js`. Protecting the client template too prevents it being
+   called directly without verification. Review any other EmailJS templates
+   and access settings separately.
+3. In the internal template's **Auto-Reply** tab, link the client template.
+   In the client template, change `{{{content_html}}}` to
+   `{{{client_content_html}}}` and `{{eyebrow_text}}` to
+   `{{client_eyebrow_text}}`. Keep its recipient set to `{{from_email}}`.
+   The internal template continues to use `{{{content_html}}}` and
+   `{{eyebrow_text}}`. EmailJS sends the linked template without a second
+   CAPTCHA; the client template's own verification still protects direct calls.
+4. Coordinate the deployment and dashboard changes: the old site cannot send
+   once verification is enabled, and the new site requires the linked template
+   to send confirmations. Test both forms and both received emails, then verify
+   that a direct request without a valid token is rejected by each template.
+   EmailJS auto-replies use an additional request quota; check Email History
+   for delivery failures.
+
+See the EmailJS guides for [CAPTCHA](https://www.emailjs.com/docs/user-guide/adding-captcha-verification/)
+and [linked auto-replies](https://www.emailjs.com/docs/user-guide/auto-reply/).
+
 ## 📦 Packages & Services
 
 Three production packages are offered:

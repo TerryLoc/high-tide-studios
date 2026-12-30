@@ -4,7 +4,6 @@ import { siteConfig } from '../config/site';
 import {
   EMAILJS_SERVICE_ID,
   EMAILJS_PUBLIC_KEY,
-  EMAILJS_CLIENT_TEMPLATE_ID,
   EMAILJS_INTERNAL_TEMPLATE_ID,
 } from '../config/email';
 import {
@@ -14,6 +13,7 @@ import {
 import SEO from '../components/SEO';
 import emailjs from '@emailjs/browser';
 import { hasAllowedMediaCookies } from '../components/CookieConsent';
+import HumanVerification from '../components/HumanVerification';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -28,6 +28,13 @@ export default function Contact() {
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mediaAllowed, setMediaAllowed] = useState(hasAllowedMediaCookies);
   const [errors, setErrors] = useState({});
+  const [verification, setVerification] = useState('');
+  const [verificationAttempt, setVerificationAttempt] = useState(0);
+
+  const handleVerification = useCallback((token) => {
+    setVerification(token);
+    if (token) setErrors((prev) => ({ ...prev, verification: undefined }));
+  }, []);
 
   useEffect(() => {
     const syncConsent = () => {
@@ -72,9 +79,10 @@ export default function Contact() {
     if (!formData.message.trim()) newErrors.message = 'Message is required';
     else if (formData.message.trim().length < 10)
       newErrors.message = 'Message must be at least 10 characters';
+    if (!verification) newErrors.verification = 'Please confirm you are human.';
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  }, [formData]);
+  }, [formData, verification]);
 
   const handleChange = useCallback(
     (e) => {
@@ -92,17 +100,16 @@ export default function Contact() {
       setIsSubmitting(true);
 
       try {
-        // Internal notification is business-critical; client confirmation is a
-        // nice-to-have courtesy copy. Send both concurrently and only fail the
-        // submission if the internal one fails — mirrors the same pattern used
-        // in Booking.jsx for consistency across both forms.
-        const internalSend = emailjs.send(
+        await emailjs.send(
           EMAILJS_SERVICE_ID,
           EMAILJS_INTERNAL_TEMPLATE_ID,
           {
             to_email: 'terry@hightidestudios.ie',
             reply_to: formData.email,
+            from_email: formData.email,
+            'g-recaptcha-response': verification,
             eyebrow_text: 'New Contact Message',
+            client_eyebrow_text: 'Message Received',
             content_html: buildContactInternalContent({
               fromName: formData.name,
               fromEmail: formData.email,
@@ -110,38 +117,13 @@ export default function Contact() {
               serviceLabel,
               message: formData.message,
             }),
-          },
-          EMAILJS_PUBLIC_KEY,
-        );
-
-        const clientSend = emailjs.send(
-          EMAILJS_SERVICE_ID,
-          EMAILJS_CLIENT_TEMPLATE_ID,
-          {
-            from_email: formData.email,
-            eyebrow_text: 'Message Received',
-            content_html: buildContactClientContent({
+            client_content_html: buildContactClientContent({
               fromName: formData.name,
               message: formData.message,
             }),
           },
           EMAILJS_PUBLIC_KEY,
         );
-
-        const [internalResult, clientResult] = await Promise.allSettled([
-          internalSend,
-          clientSend,
-        ]);
-
-        if (internalResult.status === 'rejected') {
-          throw internalResult.reason;
-        }
-        if (clientResult.status === 'rejected') {
-          console.warn(
-            'Contact client confirmation email failed to send:',
-            clientResult.reason,
-          );
-        }
 
         setSubmitted(true);
         setFormData({
@@ -157,10 +139,12 @@ export default function Contact() {
           submit: `Failed to send message. Please try again or email us directly at ${siteConfig.contact.email}`,
         });
       } finally {
+        setVerification('');
+        setVerificationAttempt((attempt) => attempt + 1);
         setIsSubmitting(false);
       }
     },
-    [formData, serviceLabel, validateForm],
+    [formData, serviceLabel, validateForm, verification],
   );
 
   const { contact } = siteConfig;
@@ -356,6 +340,14 @@ export default function Contact() {
                               </p>
                             )}
                           </div>
+                        </div>
+
+                        <div className="col-12">
+                          <HumanVerification
+                            key={verificationAttempt}
+                            onChange={handleVerification}
+                            error={errors.verification}
+                          />
                         </div>
 
                         <div className="col-12">

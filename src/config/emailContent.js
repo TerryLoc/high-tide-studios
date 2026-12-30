@@ -3,15 +3,13 @@
 // Why this file exists: EmailJS templates can't do real conditional logic
 // (no {{#if}}), so instead of maintaining four near-duplicate templates in
 // the EmailJS dashboard, we maintain ONE universal "client confirmation"
-// template and ONE universal "internal notification" template. Each is just
-// header/footer chrome plus a single {{{content_html}}} placeholder. This
-// file builds the actual page-specific inner HTML in code — where we CAN
-// branch — and both Booking.jsx and Contact.jsx pass their result in as the
-// content_html variable.
+// template and ONE universal "internal notification" template. This file
+// builds the page-specific inner HTML for the internal template's
+// {{{content_html}}} and linked client template's {{{client_content_html}}}.
 //
 // All user-supplied values are escaped before being interpolated into HTML,
 // since this content is built as a raw HTML string and injected via EmailJS's
-// triple-brace {{{content_html}}} (unescaped). Without this, a client typing
+// triple-brace template variables (unescaped). Without this, a client typing
 // something like <b> or & into a name/message field could break the email
 // layout — escaping prevents that.
 
