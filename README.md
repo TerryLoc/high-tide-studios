@@ -60,6 +60,16 @@ public routes in `src/App.jsx`.
 
 ### Contact and booking spam protection
 
+The contact form is temporarily closed by default. After completing the setup
+below, set the build environment variable `REACT_APP_CONTACT_FORM_ENABLED=true`
+and redeploy to reopen it. The booking form is controlled separately.
+
+Closing the form on the website does **not** prevent direct requests to EmailJS
+using previously exposed configuration. Until EmailJS verification is enabled,
+disable the affected EmailJS service or templates in the dashboard if you need
+to stop those requests; this also interrupts booking emails and confirmations
+that use the same service or templates.
+
 The forms require Google reCAPTCHA v2 and EmailJS must enforce it. A checkbox
 alone does not protect the EmailJS API. Deployment requires dashboard changes:
 

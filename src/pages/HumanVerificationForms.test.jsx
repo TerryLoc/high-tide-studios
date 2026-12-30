@@ -2,6 +2,9 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import emailjs from '@emailjs/browser';
 import Contact from './Contact';
 import Booking from './Booking';
+import { siteConfig } from '../config/site';
+
+const originalContactFormEnabled = process.env.REACT_APP_CONTACT_FORM_ENABLED;
 
 jest.mock('@emailjs/browser', () => ({ send: jest.fn() }));
 jest.mock('react-router-dom', () => ({
@@ -22,8 +25,17 @@ jest.mock('../components/HumanVerification', () => ({ onChange, error }) => (
 ));
 
 beforeEach(() => {
+  process.env.REACT_APP_CONTACT_FORM_ENABLED = 'true';
   emailjs.send.mockReset();
   emailjs.send.mockResolvedValue({});
+});
+
+afterEach(() => {
+  if (originalContactFormEnabled === undefined) {
+    delete process.env.REACT_APP_CONTACT_FORM_ENABLED;
+  } else {
+    process.env.REACT_APP_CONTACT_FORM_ENABLED = originalContactFormEnabled;
+  }
 });
 
 function fillContact() {
@@ -31,6 +43,17 @@ function fillContact() {
   fireEvent.change(screen.getByLabelText(/^Email/), { target: { value: 'alex@example.com' } });
   fireEvent.change(screen.getByLabelText(/^Message/), { target: { value: 'A valid message' } });
 }
+
+test('contact form is closed by default and offers direct email', () => {
+  delete process.env.REACT_APP_CONTACT_FORM_ENABLED;
+  render(<Contact />);
+  expect(screen.getByText('Contact Form Temporarily Closed')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: /send message/i })).toBeNull();
+  expect(screen.queryByText('Verify')).toBeNull();
+  expect(screen.getByRole('link', { name: siteConfig.contact.email }).getAttribute('href'))
+    .toBe(`mailto:${siteConfig.contact.email}`);
+  expect(emailjs.send).not.toHaveBeenCalled();
+});
 
 test('contact requires a current token and sends one verified request', async () => {
   render(<Contact />);

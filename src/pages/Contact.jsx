@@ -16,6 +16,7 @@ import { hasAllowedMediaCookies } from '../components/CookieConsent';
 import HumanVerification from '../components/HumanVerification';
 
 export default function Contact() {
+  const contactFormEnabled = process.env.REACT_APP_CONTACT_FORM_ENABLED === 'true';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -189,10 +190,18 @@ export default function Contact() {
               <FadeIn delay={0.1}>
                 <div className="ht-contact-card">
                   <h2 className="ht-contact-card-title">
-                    Tell Us About Your Story
+                    {contactFormEnabled
+                      ? 'Tell Us About Your Story'
+                      : 'Contact Form Temporarily Closed'}
                   </h2>
 
-                  {submitted ? (
+                  {!contactFormEnabled ? (
+                    <p className="ht-body-text mb-0">
+                      Our contact form is temporarily unavailable. Please email
+                      us directly at{' '}
+                      <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+                    </p>
+                  ) : submitted ? (
                     <div
                       className="ht-contact-success"
                       role="status"

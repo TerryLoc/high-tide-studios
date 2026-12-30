@@ -7,5 +7,5 @@ export const EMAILJS_PUBLIC_KEY = 'e5A6FdMkGSbqfNHIj';
 
 // The internal template links to the client template in EmailJS's Auto-Reply
 // settings. Both templates must have reCAPTCHA verification enabled.
-export const EMAILJS_CLIENT_TEMPLATE_ID = 'template_srp0l24';
-export const EMAILJS_INTERNAL_TEMPLATE_ID = 'template_w4p9e5p';
+export const EMAILJS_CLIENT_TEMPLATE_ID = 'template_auto8810';
+export const EMAILJS_INTERNAL_TEMPLATE_ID = 'template_note70981!';
