@@ -16,7 +16,8 @@ import { hasAllowedMediaCookies } from '../components/CookieConsent';
 import HumanVerification from '../components/HumanVerification';
 
 export default function Contact() {
-  const contactFormEnabled = process.env.REACT_APP_CONTACT_FORM_ENABLED === 'true';
+  const contactFormEnabled =
+    process.env.REACT_APP_CONTACT_FORM_ENABLED === 'true';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -198,8 +199,7 @@ export default function Contact() {
                   {!contactFormEnabled ? (
                     <p className="ht-body-text mb-0">
                       Our contact form is temporarily unavailable. Please email
-                      us directly at{' '}
-                      <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+                      us directly.
                     </p>
                   ) : submitted ? (
                     <div
