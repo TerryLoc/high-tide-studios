@@ -1,0 +1,194 @@
+:root {
+  color-scheme: dark;
+  --closure-ink: #0d0b08;
+  --closure-cream: #f7f2e8;
+  --closure-gold: #d3b46b;
+}
+
+body {
+  background: var(--closure-ink);
+  min-width: 320px;
+}
+
+.closure-page {
+  align-items: center;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(211, 180, 107, 0.12), transparent 36rem),
+    linear-gradient(145deg, #16130e 0%, #050505 70%);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 4rem 1.25rem;
+  position: relative;
+  text-align: center;
+}
+
+.closure-glow {
+  border: 1px solid rgba(211, 180, 107, 0.08);
+  border-radius: 50%;
+  height: 38rem;
+  left: 50%;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 38rem;
+}
+
+.closure-card {
+  margin: auto;
+  max-width: 760px;
+  position: relative;
+  z-index: 1;
+}
+
+.closure-eyebrow {
+  color: var(--closure-gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  margin-bottom: 1.1rem;
+  text-transform: uppercase;
+}
+
+.closure-card h1 {
+  color: var(--closure-cream);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.4rem, 7vw, 4.75rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin: 0 auto 1.75rem;
+}
+
+.closure-intro,
+.closure-services {
+  color: rgba(247, 242, 232, 0.72);
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  font-weight: 300;
+  line-height: 1.75;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 650px;
+}
+
+.closure-intro {
+  margin-bottom: 2rem;
+}
+
+.closure-divider {
+  background: linear-gradient(90deg, transparent, var(--closure-gold), transparent);
+  height: 1px;
+  margin: 0 auto 2rem;
+  max-width: 280px;
+}
+
+.closure-continuation {
+  color: var(--closure-cream);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  margin-bottom: 0.7rem;
+}
+
+.closure-continuation strong {
+  color: var(--closure-gold);
+  font-weight: 400;
+}
+
+.closure-services {
+  margin-bottom: 2rem;
+}
+
+.closure-logo-link {
+  display: block;
+  margin: 0 auto 1.75rem;
+  width: min(42vw, 230px);
+}
+
+.closure-logo {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.closure-button {
+  align-items: center;
+  background: var(--closure-gold);
+  border: 1px solid var(--closure-gold);
+  color: #0d0b08;
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 750;
+  gap: 1rem;
+  justify-content: center;
+  letter-spacing: 0.12em;
+  padding: 0.95rem 1.7rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.closure-button:hover,
+.closure-button:focus-visible {
+  background: transparent;
+  color: var(--closure-gold);
+  transform: translateY(-2px);
+}
+
+.closure-url {
+  color: rgba(247, 242, 232, 0.72);
+  font-size: 0.78rem;
+  letter-spacing: 0.13em;
+  margin: 0.9rem 0 0;
+}
+
+.closure-countdown {
+  color: rgba(247, 242, 232, 0.48);
+  font-size: 0.78rem;
+  margin: 2rem 0 0;
+}
+
+.closure-countdown a {
+  color: var(--closure-gold);
+}
+
+.redirect-fallback {
+  align-items: center;
+  background: #080808;
+  color: var(--closure-cream);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  text-align: center;
+}
+
+.redirect-fallback a {
+  color: var(--closure-gold);
+}
+
+@media (max-width: 480px) {
+  .closure-page {
+    padding: 3rem 1.15rem;
+  }
+
+  .closure-card h1 {
+    font-size: 2.55rem;
+  }
+
+  .closure-logo-link {
+    width: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closure-button {
+    transition: none;
+  }
+}

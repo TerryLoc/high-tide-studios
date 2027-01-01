@@ -178,19 +178,7 @@ async function prerender() {
       await page.goto(new URL(route, origin).href, {
         waitUntil: 'networkidle0',
       });
-      await page.waitForFunction(
-        (expectedPath) => {
-          const canonical = document.querySelector('link[rel="canonical"]');
-          return (
-            document.querySelector('script[data-seo="structured-data"]') &&
-            canonical &&
-            new URL(canonical.href).pathname.replace(/\/+$/, '') ===
-              expectedPath.replace(/\/+$/, '')
-          );
-        },
-        { timeout: 15000 },
-        route,
-      );
+      await page.waitForSelector('#closure-title', { timeout: 15000 });
 
       const outputPath = path.join(
         buildDirectory,

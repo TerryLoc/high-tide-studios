@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /static/
+Disallow: /images/
 
 Sitemap: https://hightidestudios.ie/sitemap.xml
